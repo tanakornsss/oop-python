@@ -1,5 +1,3 @@
-import sys
-
 # Time string
 t_in, t_out = input().split()
 
@@ -23,21 +21,20 @@ T_STOP_SERVICE_SEC = 23 * 60 * 60
 
 if t_in_min not in range(60) or t_out_min not in range(60):
     print("Invalid")
-    sys.exit()
+    exit()
 
 t_in_total_sec = (t_in_hr * 60 * 60) + (t_in_min * 60)
 t_out_total_sec = (t_out_hr * 60 * 60) + (t_out_min * 60)
 
 if t_in_total_sec not in range(T_START_SERVICE_SEC, T_STOP_SERVICE_SEC + 1) or t_out_total_sec not in range(T_START_SERVICE_SEC, T_STOP_SERVICE_SEC + 1):
     print("Invalid")
-    sys.exit()
+    exit()
 
 if t_out_total_sec < t_in_total_sec:
     print("Invalid")
-    sys.exit()
+    exit()
 
 delta_time = t_out_total_sec - t_in_total_sec
-print(delta_time)
 
 delta_hr, delta_min_f = divmod(delta_time, 3600)
 delta_min_f /= (60)
@@ -63,4 +60,4 @@ elif calc_hr in range(4, 7):
 elif calc_hr > 6:
     fare += 200
 
-print(f"Duration {delta_hr} hr {delta_min} min Fee: {fare} Baht")
+print(f"Duration: {delta_hr} hr {delta_min} min\nFee: {fare} Baht")
