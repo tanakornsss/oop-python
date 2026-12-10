@@ -39,12 +39,8 @@ def main():
             results.append(num)
 
     res_size = len(results)
-    for index, n in enumerate(results):
-        print(n, end="")
-        if index != res_size - 1:
-            print(",", end="")
-
-    print(f" Total: {res_size}")
+    print(",".join(str(result) for result in results))
+    print(f"Total: {res_size}")
 
 if __name__ == "__main__":
     main()
