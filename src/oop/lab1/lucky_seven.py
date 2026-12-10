@@ -25,8 +25,26 @@ def is_lucky(x: int) -> bool:
     return bool((x % 7 == 0 or has_lucky) and x % 5 != 0)
 
 def main():
-    result = is_lucky(7)
-    print(f"Test: {result}")
+    try:
+        a, b = map(int, input().split())
+    except (ValueError, EOFError):
+        print("Invalid")
+        return
+
+    a, b = min(a, b), max(a, b)
+
+    results = []
+    for num in range(a, b + 1):
+        if is_lucky(num):
+            results.append(num)
+
+    res_size = len(results)
+    for index, n in enumerate(results):
+        print(n, end="")
+        if index != res_size - 1:
+            print(",", end="")
+
+    print(f" Total: {res_size}")
 
 if __name__ == "__main__":
     main()
