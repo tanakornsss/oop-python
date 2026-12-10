@@ -3,7 +3,7 @@ def is_lucky(x: int) -> bool:
     digits = []
 
     # Extract units
-    curr = x # Current set of numbers being processed
+    curr = x # Current number being processed
     while True:
         div, mod = divmod(curr, 10)
 
