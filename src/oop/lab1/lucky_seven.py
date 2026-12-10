@@ -1,18 +1,32 @@
-def is_lucky(a: int, b: int) -> bool:
+def is_lucky(x: int) -> bool:
 
-    start = end = 0
+    digits = []
 
-    if a > b:
-        start = b
-        end = a
-    else:
-        start = a
-        end = b
+    # Extract units
+    curr = x # Current set of numbers being processed
+    while True:
+        div, mod = divmod(curr, 10)
 
-    return False
+        # Stop when division and mod result hits 0 (Done)
+        if div == 0 and mod == 0:
+            break
+
+        digits.append(mod)
+
+        # Set next number to be processed
+        curr = div
+
+    has_lucky = False
+    for digit in digits:
+        if digit == 7:
+            has_lucky = True
+            break
+
+    return bool((x % 7 == 0 or has_lucky) and x % 5 != 0)
 
 def main():
-    print("Test")
+    result = is_lucky(7)
+    print(f"Test: {result}")
 
 if __name__ == "__main__":
     main()
