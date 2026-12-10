@@ -29,10 +29,12 @@ def main():
         a, b = map(int, input().split())
     except (ValueError, EOFError):
         print("Invalid")
+        print("Total: 0") # TC 11, 12
         return
 
     if not (1 <= a <= 100000 or 1 <= b <= 100000):
         print("Invalid")
+        print("Total: 0") # TC 11, 12
         return
 
     a, b = min(a, b), max(a, b)
@@ -44,8 +46,9 @@ def main():
 
     res_size = len(results)
 
-    if res_size <= 0:
+    if not results:
         print("None")
+        print(f"Total: {res_size}")
         return
 
     print(",".join(str(result) for result in results))
