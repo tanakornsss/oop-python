@@ -31,6 +31,10 @@ def main():
         print("Invalid")
         return
 
+    if not (1 <= a <= 100000 or 1 <= b <= 100000):
+        print("Invalid")
+        return
+
     a, b = min(a, b), max(a, b)
 
     results = []
@@ -39,6 +43,11 @@ def main():
             results.append(num)
 
     res_size = len(results)
+
+    if res_size <= 0:
+        print("None")
+        return
+
     print(",".join(str(result) for result in results))
     print(f"Total: {res_size}")
 
