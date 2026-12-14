@@ -87,8 +87,16 @@ def main():
     special_cnt = passwd_details["special_cnt"]
 
     error_list = get_password_errors(passwd_details)
+    error_size = len(error_list)
 
     print(f"Upper: {upper_cnt}, Lower: {lower_cnt}, Digit: {digit_cnt}, Special: {special_cnt}")
+
+    if error_size <= 0:
+        print("Strong")
+    elif 1 <= error_size <= 2:
+        print("Medium")
+    else:
+        print("Weak")
 
     for error in error_list:
         print(f"- {error}")
