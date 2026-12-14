@@ -91,6 +91,7 @@ def main():
 
     print(f"Upper: {upper_cnt}, Lower: {lower_cnt}, Digit: {digit_cnt}, Special: {special_cnt}")
 
+    print("Strength: ", end="")
     if error_size <= 0:
         print("Strong")
     elif 1 <= error_size <= 2:
