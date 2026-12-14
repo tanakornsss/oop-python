@@ -19,7 +19,20 @@ def get_password_details(passwd: str) -> dict:
         "has_repeated": has_repeated
     }
 
-def get_password_strength(passwd_info: dict):
+def get_password_errors(passwd_info: dict) -> list[str]:
+
+    MESSAGES = [
+        'too short',
+        'missing uppercase',
+        'missing lowercase',
+        'missing digit',
+        'missing special character',
+        'contains space',
+        'has 3 repeated characters',
+    ]
+
+    errors = []
+
     strlen = passwd_info["strlen"]
     upper_cnt = passwd_info["upper_cnt"]
     lower_cnt = passwd_info["lower_cnt"]
@@ -47,15 +60,27 @@ def get_password_strength(passwd_info: dict):
     # Rule 7: Have no repeated characters
     has_no_repeated = not passwd_info["has_repeated"]
 
+    if not has_enough_len:
+        errors.append(MESSAGES[0])
+    if not has_upper:
+        errors.append(MESSAGES[1])
+    if not has_lower:
+        errors.append(MESSAGES[2])
+    if not has_digit:
+        errors.append(MESSAGES[3])
+    if not has_special:
+        errors.append(MESSAGES[4])
+    if not has_no_space:
+        errors.append(MESSAGES[5])
+    if not has_no_repeated:
+        errors.append(MESSAGES[6])
 
-passwd = str(input())
+    return errors
 
-MESSAGES = [
-    'too short',
-    'missing uppercase',
-    'missing lowercase',
-    'missing digit',
-    'missing special character',
-    'contains space',
-    'has 3 repeated characters',
-]
+def main():
+    passwd = str(input())
+    passwd_details = get_password_details(passwd)
+
+
+if __name__ == "__main__":
+    main()
