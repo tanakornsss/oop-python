@@ -6,12 +6,17 @@ def get_password_details(passwd: str) -> dict:
     digit_cnt = sum(1 for char in passwd if char.isdigit())
     special_cnt = sum(1 for char in passwd if not char.isalnum() and not char.isspace())
 
+    has_space = any(char.isspace() for char in passwd)
+    has_repeated = any(a == b == c for a, b, c in zip(passwd, passwd[1:], passwd[2:]))
+
     return {
         "strlen": strlen,
         "upper_cnt": upper_cnt,
         "lower_cnt": lower_cnt,
         "digit_cnt": digit_cnt,
-        "special_cnt": special_cnt
+        "special_cnt": special_cnt,
+        "has_space": has_space,
+        "has_repeated": has_repeated
     }
 
 def get_password_strength(passwd_info: dict):
@@ -37,9 +42,11 @@ def get_password_strength(passwd_info: dict):
     has_special = special_cnt is not None
 
     # Rule 6: Have no space
+    has_no_space = not passwd_info["has_space"]
 
     # Rule 7: Have no repeated characters
-    
+    has_no_repeated = not passwd_info["has_repeated"]
+
 
 passwd = str(input())
 
