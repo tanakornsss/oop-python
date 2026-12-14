@@ -81,6 +81,13 @@ def main():
     passwd = str(input())
     passwd_details = get_password_details(passwd)
 
+    upper_cnt = passwd_details["upper_cnt"]
+    lower_cnt = passwd_details["lower_cnt"]
+    digit_cnt = passwd_details["digit_cnt"]
+    special_cnt = passwd_details["special_cnt"]
+
+    print(f"Upper: {upper_cnt}, Lower: {lower_cnt}, Digit: {digit_cnt}, Special: {special_cnt}")
+
 
 if __name__ == "__main__":
     main()
