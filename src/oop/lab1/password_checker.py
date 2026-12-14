@@ -43,16 +43,16 @@ def get_password_errors(passwd_info: dict) -> list[str]:
     has_enough_len = strlen >= 8
 
     # Rule 2: Have uppercase
-    has_upper = upper_cnt is not None
+    has_upper = upper_cnt > 0
 
     # Rule 3: Have lower
-    has_lower = lower_cnt is not None
+    has_lower = lower_cnt > 0
 
     # Rule 4: Have digit
-    has_digit = digit_cnt is not None
+    has_digit = digit_cnt > 0
 
     # Rule 5: Have special char
-    has_special = special_cnt is not None
+    has_special = special_cnt > 0
 
     # Rule 6: Have no space
     has_no_space = not passwd_info["has_space"]
@@ -86,8 +86,12 @@ def main():
     digit_cnt = passwd_details["digit_cnt"]
     special_cnt = passwd_details["special_cnt"]
 
+    error_list = get_password_errors(passwd_details)
+
     print(f"Upper: {upper_cnt}, Lower: {lower_cnt}, Digit: {digit_cnt}, Special: {special_cnt}")
 
+    for error in error_list:
+        print(f"- {error}")
 
 if __name__ == "__main__":
     main()
