@@ -21,6 +21,10 @@ def digitize_num(n: int) -> list[int]:
     # Put number in a digit of 4
     # If the number sent does not have the digit of 4, add 0 until it has 4 digit
 
+    if n <= 0:
+        print("Invalid")
+        exit()
+
     num_digits = _get_digits(n)
     digit_cnt = len(num_digits)
 
@@ -33,8 +37,11 @@ def digitize_num(n: int) -> list[int]:
     for _ in range(delta_cnt):
         num_digits.insert(0, 0)
 
-    return num_digits
+    if num_digits[0] == num_digits[1] == num_digits[2] == num_digits[3]:
+        print("Invalid")
+        exit()
 
+    return num_digits
 
 def main():
     input_num = int(input())
