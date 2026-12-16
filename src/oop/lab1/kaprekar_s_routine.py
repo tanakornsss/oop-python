@@ -1,4 +1,4 @@
-def get_digits(n: int) -> list[int]:
+def _get_digits(n: int) -> list[int]:
 
     digits = []
 
@@ -15,17 +15,33 @@ def get_digits(n: int) -> list[int]:
         # Set next number to be processed
         curr = div
 
-    return digits
+    return digits[::-1]
 
-def digitize_num(n: int):
+def digitize_num(n: int) -> list[int]:
     # Put number in a digit of 4
     # If the number sent does not have the digit of 4, add 0 until it has 4 digit
 
-    num_digits = get_digits(n)
+    num_digits = _get_digits(n)
+    digit_cnt = len(num_digits)
+
+    delta_cnt = 4 - digit_cnt
+
+    if delta_cnt < 0:
+        print("Invalid")
+        exit()
+
+    for _ in range(delta_cnt):
+        num_digits.insert(0, 0)
+
+    return num_digits
 
 
 def main():
     input_num = int(input())
+    digits = digitize_num(input_num)
+
+    for n in digits:
+        print(n)
 
 if __name__ == "__main__":
     main()
