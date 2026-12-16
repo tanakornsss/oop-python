@@ -43,12 +43,17 @@ def digitize_num(n: int) -> list[int]:
 
     return num_digits
 
+def get_sorted_max_min(digits: list[int]) -> tuple[list[int], list[int]]:
+    sorted_max = sorted(digits, reverse=True)
+    sorted_min = sorted(digits)
+
+    return (sorted_max, sorted_min)
+
 def main():
     input_num = int(input())
     digits = digitize_num(input_num)
 
-    for n in digits:
-        print(n)
+    get_sorted_max_min(digits)
 
 if __name__ == "__main__":
     main()
