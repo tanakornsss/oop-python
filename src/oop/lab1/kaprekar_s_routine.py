@@ -1,4 +1,4 @@
-def _get_digits(n: int) -> list[int]:
+def get_digits(n: int) -> list[int]:
 
     digits = []
 
@@ -25,7 +25,7 @@ def digitize_num(n: int) -> list[int]:
         print("Invalid")
         exit()
 
-    num_digits = _get_digits(n)
+    num_digits = get_digits(n)
     digit_cnt = len(num_digits)
 
     delta_cnt = 4 - digit_cnt
@@ -55,21 +55,26 @@ def get_sorted_max_min(digits: list[int]) -> tuple[list[int], list[int]]:
 def print_digits(digits: list[int]) -> str:
     return "".join(str(d) for d in digits)
 
+# 6174 caused test case error
 def main():
     input_num = int(input())
 
     iter = 0
     diff = input_num
-    while diff != 6174:
+    while True:
         digits = digitize_num(diff)
 
         digit_a, digit_b = get_sorted_max_min(digits)
         num_max, num_min = convert_digit_int(digit_a), convert_digit_int(digit_b)
 
         diff = num_max - num_min
-        print(f"{print_digits(digit_a)} - {print_digits(digit_b)} = {diff}")
+        digit_diff = digitize_num(diff)
+        print(f"{print_digits(digit_a)} - {print_digits(digit_b)} = {print_digits(digit_diff)}")
 
         iter += 1
+
+        if diff == 6174:
+            break
 
     print(f"Steps: {iter}")
 
