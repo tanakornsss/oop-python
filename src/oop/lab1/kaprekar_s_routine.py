@@ -43,17 +43,27 @@ def digitize_num(n: int) -> list[int]:
 
     return num_digits
 
+def convert_digit_int(digits: list[int]) -> int:
+    return digits[0] * 1000 + digits[1] * 100 + digits[2] * 10 + digits[3]
+
 def get_sorted_max_min(digits: list[int]) -> tuple[list[int], list[int]]:
     sorted_max = sorted(digits, reverse=True)
     sorted_min = sorted(digits)
 
     return (sorted_max, sorted_min)
 
+def print_digits(digits: list[int]) -> str:
+    return "".join(str(d) for d in digits)
+
 def main():
     input_num = int(input())
     digits = digitize_num(input_num)
 
-    get_sorted_max_min(digits)
+    digit_a, digit_b = get_sorted_max_min(digits)
+    num_max, num_min = convert_digit_int(digit_a), convert_digit_int(digit_b)
+
+    diff = num_max - num_min
+    print(f"{print_digits(digit_a)} - {print_digits(digit_b)} = {diff}")
 
 if __name__ == "__main__":
     main()
