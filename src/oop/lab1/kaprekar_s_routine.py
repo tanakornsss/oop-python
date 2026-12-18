@@ -57,13 +57,21 @@ def print_digits(digits: list[int]) -> str:
 
 def main():
     input_num = int(input())
-    digits = digitize_num(input_num)
 
-    digit_a, digit_b = get_sorted_max_min(digits)
-    num_max, num_min = convert_digit_int(digit_a), convert_digit_int(digit_b)
+    iter = 0
+    diff = input_num
+    while diff != 6174:
+        digits = digitize_num(diff)
 
-    diff = num_max - num_min
-    print(f"{print_digits(digit_a)} - {print_digits(digit_b)} = {diff}")
+        digit_a, digit_b = get_sorted_max_min(digits)
+        num_max, num_min = convert_digit_int(digit_a), convert_digit_int(digit_b)
+
+        diff = num_max - num_min
+        print(f"{print_digits(digit_a)} - {print_digits(digit_b)} = {diff}")
+
+        iter += 1
+
+    print(f"Steps: {iter}")
 
 if __name__ == "__main__":
     main()
