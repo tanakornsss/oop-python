@@ -8,3 +8,6 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Potentially copyrighted content
+docs/
