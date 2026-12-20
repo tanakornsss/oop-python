@@ -1,4 +1,4 @@
-def min_number(text) -> int:
+def min_number(text: str) -> int:
     digits_txt = text.split(" ")
     digits = sorted([int(t) for t in digits_txt])
 
