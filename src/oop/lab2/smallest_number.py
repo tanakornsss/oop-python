@@ -2,6 +2,9 @@ def min_number(text) -> int:
     digits_txt = text.split(" ")
     digits = sorted([int(t) for t in digits_txt])
 
+    if digits[0] == 0:
+        digits[0], digits[1] = digits[1], digits[0]
+
     digits_cnt = len(digits)
 
     res = 0
@@ -13,5 +16,7 @@ def min_number(text) -> int:
 
     return res
 
+# Test
+# DO NOT SUBMIT
 txt = input()
 print(min_number(txt))
