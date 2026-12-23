@@ -1,8 +1,12 @@
 def min_number(text: str) -> int:
-    digits_txt = text.split(" ")
+    try:
+        digits_txt = text.replace(",", "").split(" ")
+    except AttributeError:
+        return -1
+
     digits = sorted([int(t) for t in digits_txt])
 
-    print(digits)
+    # print(digits)
 
     if all(d == 0 for d in digits):
         return 0
@@ -13,7 +17,7 @@ def min_number(text: str) -> int:
         if n == 0:
             zero_digits_idx.append(i)
 
-    print(zero_digits_idx)
+    # print(zero_digits_idx)
 
     i = len(zero_digits_idx) - 1
     while i >= 0:
@@ -31,7 +35,7 @@ def min_number(text: str) -> int:
 
     return res
 
-# Test
-# DO NOT SUBMIT
-txt = input()
-print(min_number(txt))
+# # Test
+# # DO NOT SUBMIT
+# txt = input()
+# print(min_number(txt))
