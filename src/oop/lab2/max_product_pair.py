@@ -8,13 +8,19 @@ def max_product_pair(nums: list[int]) -> tuple[int, int]:
             if i == j:
                 continue
 
-            num_tuple = (nums[i], nums[j])
+            num_tuple = (nums[i], nums[j], nums[i] * nums[j])
             combinations.append(num_tuple)
 
-    print(combinations)
 
+    product_lists = [c[2] for c in combinations]
+    print(product_lists)
 
-    return (0, 0)
+    max_num = max(product_lists)
+    max_idx = product_lists.index(max_num)
+
+    max_tuple = combinations[max_idx]
+
+    return (max_tuple[0], max_tuple[1])
 
 test_list = [1, 3, 5, 2, 6]
-max_product_pair(test_list)
+print(max_product_pair(test_list))
