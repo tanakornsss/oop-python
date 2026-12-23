@@ -1,21 +1,20 @@
-def factorial(n: int) -> int:
-    if n <= 0:
-        return 1
+def max_product_pair(nums: list[int]) -> tuple[int, int]:
+    cnt = len(nums)
+    combinations = []
 
-    product = 1
-    for i in range(1, n + 1):
-        product *= i
+    for i in range(cnt):
+        for j in range(cnt):
 
-    return product
+            if i == j:
+                continue
 
-# def ncr(n: int, r: int) -> int:
-#     # n! / r!(n - r)!
-#     # Ex. 10! / 2!(10 - 2)!
-# 
-# def iterate_ncr(nums: list[int]) -> list[tuple[int, int]]:
-#     cnt = len(nums)
-#     combinations = []
-# 
-#     return combinations
-# 
-# def max_product_pair(nums: list[int]) -> tuple[int, int]:
+            num_tuple = (nums[i], nums[j])
+            combinations.append(num_tuple)
+
+    print(combinations)
+
+
+    return (0, 0)
+
+test_list = [1, 3, 5, 2, 6]
+max_product_pair(test_list)
