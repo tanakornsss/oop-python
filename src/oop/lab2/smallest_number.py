@@ -2,8 +2,23 @@ def min_number(text: str) -> int:
     digits_txt = text.split(" ")
     digits = sorted([int(t) for t in digits_txt])
 
-    if digits[0] == 0:
-        digits[0], digits[1] = digits[1], digits[0]
+    print(digits)
+
+    if all(d == 0 for d in digits):
+        return 0
+
+    zero_digits_idx = []
+
+    for i, n in enumerate(digits):
+        if n == 0:
+            zero_digits_idx.append(i)
+
+    print(zero_digits_idx)
+
+    i = len(zero_digits_idx) - 1
+    while i >= 0:
+        digits[i], digits[i + 1] = digits[i + 1], digits[i]
+        i -= 1
 
     digits_cnt = len(digits)
 

@@ -13,14 +13,23 @@ def max_product_pair(nums: list[int]) -> tuple[int, int]:
 
 
     product_lists = [c[2] for c in combinations]
-    print(product_lists)
+    print(combinations)
 
-    max_num = max(product_lists)
-    max_idx = product_lists.index(max_num)
+    curr_max = 0
+    max_idxs = []
+
+    for i, n in enumerate(product_lists):
+        if curr_max is None or n > curr_max:
+            curr_max = n
+            max_idxs = [i]
+        elif n == curr_max:
+            max_idxs.append(i)
+
+    max_tuples
 
     max_tuple = combinations[max_idx]
 
     return (max_tuple[0], max_tuple[1])
 
-test_list = [1, 3, 5, 2, 6]
+test_list = [-10, -3, 1, 2]
 print(max_product_pair(test_list))
