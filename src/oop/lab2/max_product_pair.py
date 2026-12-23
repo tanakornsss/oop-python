@@ -1,40 +1,16 @@
-def max_product_pair(nums: list[int]) -> tuple[int, int] | None:
-    cnt = len(nums)
+def max_product_pair(num: list[int]):
+    max_product = None
+    best_pair = (-1, -1)
 
-    if cnt < 2:
-        return None
+    for i in range(len(num)):
+        for j in range(i + 1, len(num)):
+            product = num[i] * num[j]
+            pair = tuple(sorted((num[i], num[j])))
+            if (max_product is None or product > max_product
+                    or (product == max_product and pair < best_pair)):
+                max_product = product
+                best_pair = pair
 
-    combinations = []
+    return best_pair
 
-    for i in range(cnt):
-        for j in range(cnt):
-
-            if i == j:
-                continue
-
-            num_tuple = (nums[i], nums[j], nums[i] * nums[j])
-            combinations.append(num_tuple)
-
-
-    product_lists = [c[2] for c in combinations]
-    # print(combinations)
-
-    curr_max = 0
-    max_idxs = []
-
-    for i, n in enumerate(product_lists):
-        if curr_max is None or n > curr_max:
-            curr_max = n
-            max_idxs = [i]
-        elif n == curr_max:
-            max_idxs.append(i)
-
-    max_tuples = [combinations[i] for i in max_idxs]
-
-    # print(max_tuples)
-
-    # Return only the first two elements (a, b) where a <= b
-    return next((t[:2] for t in max_tuples if t[0] <= t[1]), None)
-
-test_list = [-10, -3, 1, 2]
-print(max_product_pair(test_list))
+print(max_product_pair([1,3,-1,-3]))
