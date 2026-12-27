@@ -1,16 +1,16 @@
-def is_int(n: str) -> bool:
-    try:
-        int(n)
-        return True
-    except (TypeError, ValueError):
-        return False
+def count_minus(text):
+    if isinstance(text, str):
+        inputs = text.split()
+    elif isinstance(text, list):
+        inputs = text
+    else:
+        return -1
 
-def count_minus(text: str) -> int:
-    inputs = text.split(" ")
-
-    return sum(
-        1 for input in inputs
-        if is_int(input) and int(input) < 0
-    )
-
-print(count_minus("-3 abc -4.5 -7"))
+    return sum([
+        1 for n in inputs
+        if isinstance(n, str)
+        and len(n) > 1
+        and n[0] == '-'
+        and all('0' <= c <= '9' for c in n[1:])
+        and int(n) < 0
+    ])
