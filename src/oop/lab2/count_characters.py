@@ -1,14 +1,7 @@
-def count_chars(words: list[str], char: str) -> list[int]:
+def count_chars(words, chars):
+    chars = set(chars.lower()) if isinstance(chars, str) else set()
 
-    char_cnt = []
-
-    for w in words:
-        current = 0
-        for c in w:
-            if c == char.lower() or c == char.upper():
-                current += 1
-        char_cnt.append(current)
-
-    return char_cnt
-
-print(count_chars(["", "", ""], "d"))
+    return [
+        sum(1 for c in word.lower() if c in chars)
+        for word in words
+    ]
